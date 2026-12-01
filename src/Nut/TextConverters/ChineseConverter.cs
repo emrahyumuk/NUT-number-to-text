@@ -14,7 +14,7 @@ namespace Nut.TextConverters
         private const string PlaceUnits = " 十百千";
         private readonly string[] _groupUnits;
 
-        public ChineseConverter() : this(Culture.ChineseCN, "负", "万", "亿")
+        public ChineseConverter() : this(Culture.China, "负", "万", "亿")
         {
         }
 
@@ -90,8 +90,9 @@ namespace Nut.TextConverters
 
         public override string ToText(decimal num, string currency, Options options)
         {
-            // Use the common error path for unsupported currencies and cheque fractions.
-            if (!string.Equals(currency, Currency.CNY, StringComparison.OrdinalIgnoreCase) &&
+            var isHongKongDollar = string.Equals(currency, Currency.HKD, StringComparison.OrdinalIgnoreCase);
+            if (!isHongKongDollar &&
+                !string.Equals(currency, Currency.CNY, StringComparison.OrdinalIgnoreCase) &&
                 !string.Equals(currency, Currency.TWD, StringComparison.OrdinalIgnoreCase))
                 return base.ToText(num, currency, options);
 
@@ -101,7 +102,9 @@ namespace Nut.TextConverters
                 throw new NotSupportedException($"SubUnitFormat.Fraction is not defined for {CultureName}.");
 
             var yuan = (long)amount;
-            var fen = (int)((amount - yuan) * 100);
+            var hundredths = (int)((amount - yuan) * 100);
+            var tenthsUnit = isHongKongDollar ? '毫' : '角';
+            var hundredthsUnit = isHongKongDollar ? '仙' : '分';
             var text = new StringBuilder();
             if (num < 0 && amount != 0) text.Append(NegativeSign);
 
@@ -110,21 +113,21 @@ namespace Nut.TextConverters
                 : ToText(yuan));
             text.Append('元');
 
-            if (!options.SubUnitZeroNotDisplayed || fen != 0)
+            if (!options.SubUnitZeroNotDisplayed || hundredths != 0)
             {
                 if (options.SubUnitFormat == SubUnitFormat.Digits)
-                    text.Append(fen.ToString("00", CultureInfo.InvariantCulture)).Append('分');
-                else if (fen == 0)
+                    text.Append(hundredths.ToString("00", CultureInfo.InvariantCulture)).Append(hundredthsUnit);
+                else if (hundredths == 0)
                     text.Append('整');
                 else
                 {
-                    var jiao = fen / 10;
-                    fen %= 10;
-                    if (jiao > 0)
-                        text.Append(Digits[jiao]).Append('角');
+                    var tenths = hundredths / 10;
+                    var remainder = hundredths % 10;
+                    if (tenths > 0)
+                        text.Append(Digits[tenths]).Append(tenthsUnit);
                     else if (yuan > 0)
                         text.Append(Digits[0]);
-                    if (fen > 0) text.Append(Digits[fen]).Append('分');
+                    if (remainder > 0) text.Append(Digits[remainder]).Append(hundredthsUnit);
                 }
             }
 

@@ -28,9 +28,9 @@ namespace Nut.Tests
         }
 
         [TestCase(Culture.ChineseTraditional)]
-        [TestCase(Culture.ChineseTW)]
+        [TestCase(Culture.Taiwan)]
         [TestCase("ZH-hk")]
-        [TestCase(Culture.ChineseMO)]
+        [TestCase(Culture.Macao)]
         public void WritesTraditionalChineseIntegers(string code)
         {
             Assert.That((-100010001).ToText(code), Is.EqualTo("負一億零一萬零一"));
@@ -39,16 +39,28 @@ namespace Nut.Tests
         [Test]
         public void WritesTraditionalChineseRenminbi()
         {
-            Assert.That((-10000.05m).ToText(Currency.CNY, Culture.ChineseTW),
+            Assert.That((-10000.05m).ToText(Currency.CNY, Culture.Taiwan),
                 Is.EqualTo("負一萬元零五分"));
         }
 
         [Test]
         public void WritesNewTaiwanDollars()
         {
-            Assert.That(123.ToText(Currency.TWD, Culture.ChineseTW), Is.EqualTo("一百二十三元整"));
-            Assert.That((-10000.065m).ToText("TWD", Culture.ChineseTW), Is.EqualTo("負一萬元零七分"));
+            Assert.That(123.ToText(Currency.TWD, Culture.Taiwan), Is.EqualTo("一百二十三元整"));
+            Assert.That((-10000.065m).ToText("TWD", Culture.Taiwan), Is.EqualTo("負一萬元零七分"));
             Assert.That(1.25m.ToText(Currency.TWD, Language.Chinese), Is.EqualTo("一元二角五分"));
+        }
+
+        [Test]
+        public void WritesHongKongDollars()
+        {
+            Assert.That(123.45m.ToText(Currency.HKD, Culture.HongKong), Is.EqualTo("一百二十三元四毫五仙"));
+            Assert.That((-10000.065m).ToText("HKD", Culture.HongKong), Is.EqualTo("負一萬元零七仙"));
+            Assert.That(10000.5m.ToText(Currency.HKD, Language.Chinese), Is.EqualTo("一万元五毫"));
+            Assert.That(1.995m.ToText(Currency.HKD, Culture.HongKong), Is.EqualTo("二元整"));
+
+            var options = new Options { SubUnitFormat = SubUnitFormat.Digits };
+            Assert.That(1.05m.ToText(Currency.HKD, Culture.HongKong, options), Is.EqualTo("一元05仙"));
         }
 
         [TestCase("105.06", "一百零五元零六分")]
@@ -60,7 +72,7 @@ namespace Nut.Tests
         public void WritesRenminbi(string amount, string expected)
         {
             var value = decimal.Parse(amount, System.Globalization.CultureInfo.InvariantCulture);
-            Assert.That(value.ToText("CNY", Culture.ChineseCN), Is.EqualTo(expected));
+            Assert.That(value.ToText("CNY", Culture.China), Is.EqualTo(expected));
         }
 
         [Test]
