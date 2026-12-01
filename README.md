@@ -38,7 +38,8 @@ Pass either the short code or the culture code. Matching ignores case.
 | Spanish | `es`, `es-ES` | | Turkish | `tr`, `tr-TR` |
 | Amharic | `am`, `am-ET` | | Ukrainian | `uk`, `uk-UA` |
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
-| Bulgarian | `bg`, `bg-BG` | | | |
+| Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
+| | | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -48,9 +49,14 @@ resolve, but the codes above are the ones `CultureInfo` hands you.
 
 `Extensions.SupportedLanguages` returns the full list at runtime.
 
+Both Chinese scripts use ordinary numerals. For example, `100010001.ToText("zh-CN")`
+returns `一亿零一万零一` and `100010001.ToText("zh-Hant")` returns `一億零一萬零一`.
+For RMB, `105.06m.ToText(Currency.CNY, Language.Chinese)` returns `一百零五元零六分`.
+Use `Currency.CNY` with either script.
+
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -59,6 +65,8 @@ raises `NotSupportedException` rather than guessing at the wording:
 
 | Language | Missing |
 |---|---|
+| Simplified and Traditional Chinese | All except `CNY` |
+| All other languages | `CNY` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |
