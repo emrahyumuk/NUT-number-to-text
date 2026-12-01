@@ -72,5 +72,6 @@
         public const string UZS = "uzs";
         public const string GBP = "gbp";
         public const string CNY = "cny";
+        public const string TWD = "twd";
     }
 }

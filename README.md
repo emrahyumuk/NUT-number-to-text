@@ -52,11 +52,12 @@ resolve, but the codes above are the ones `CultureInfo` hands you.
 Both Chinese scripts use ordinary numerals. For example, `100010001.ToText("zh-CN")`
 returns `一亿零一万零一` and `100010001.ToText("zh-Hant")` returns `一億零一萬零一`.
 For RMB, `105.06m.ToText(Currency.CNY, Language.Chinese)` returns `一百零五元零六分`.
-Use `Currency.CNY` with either script.
+For New Taiwan dollars, `123m.ToText(Currency.TWD, Culture.ChineseTW)` returns `一百二十三元整`.
+Both scripts support `CNY` and `TWD`, using 元 for the main unit and 角 and 分 for fractional amounts.
 
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -65,8 +66,8 @@ raises `NotSupportedException` rather than guessing at the wording:
 
 | Language | Missing |
 |---|---|
-| Simplified and Traditional Chinese | All except `CNY` |
-| All other languages | `CNY` |
+| Simplified and Traditional Chinese | All except `CNY` and `TWD` |
+| All other languages | `CNY`, `TWD` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |

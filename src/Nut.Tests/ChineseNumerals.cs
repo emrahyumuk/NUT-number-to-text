@@ -43,6 +43,14 @@ namespace Nut.Tests
                 Is.EqualTo("負一萬元零五分"));
         }
 
+        [Test]
+        public void WritesNewTaiwanDollars()
+        {
+            Assert.That(123.ToText(Currency.TWD, Culture.ChineseTW), Is.EqualTo("一百二十三元整"));
+            Assert.That((-10000.065m).ToText("TWD", Culture.ChineseTW), Is.EqualTo("負一萬元零七分"));
+            Assert.That(1.25m.ToText(Currency.TWD, Language.Chinese), Is.EqualTo("一元二角五分"));
+        }
+
         [TestCase("105.06", "一百零五元零六分")]
         [TestCase("-1.25", "负一元二角五分")]
         [TestCase("0.05", "零元五分")]

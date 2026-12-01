@@ -91,7 +91,8 @@ namespace Nut.TextConverters
         public override string ToText(decimal num, string currency, Options options)
         {
             // Use the common error path for unsupported currencies and cheque fractions.
-            if (!string.Equals(currency, Currency.CNY, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(currency, Currency.CNY, StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(currency, Currency.TWD, StringComparison.OrdinalIgnoreCase))
                 return base.ToText(num, currency, options);
 
             NumberLimitControl(num);
