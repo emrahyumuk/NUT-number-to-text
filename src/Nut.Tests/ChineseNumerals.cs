@@ -28,9 +28,9 @@ namespace Nut.Tests
         }
 
         [TestCase(Culture.ChineseTraditional)]
-        [TestCase(Culture.Taiwan)]
+        [TestCase(Culture.ChineseTW)]
         [TestCase("ZH-hk")]
-        [TestCase(Culture.Macao)]
+        [TestCase(Culture.ChineseMO)]
         public void WritesTraditionalChineseIntegers(string code)
         {
             Assert.That((-100010001).ToText(code), Is.EqualTo("負一億零一萬零一"));
@@ -39,40 +39,51 @@ namespace Nut.Tests
         [Test]
         public void WritesTraditionalChineseRenminbi()
         {
-            Assert.That((-10000.05m).ToText(Currency.CNY, Culture.Taiwan),
-                Is.EqualTo("負一萬元零五分"));
+            Assert.That((-10000.05m).ToText(Currency.CNY, Culture.ChineseTW),
+                Is.EqualTo("負壹萬元零伍分"));
         }
 
         [Test]
         public void WritesNewTaiwanDollars()
         {
-            Assert.That(123.ToText(Currency.TWD, Culture.Taiwan), Is.EqualTo("一百二十三元整"));
-            Assert.That((-10000.065m).ToText("TWD", Culture.Taiwan), Is.EqualTo("負一萬元零七分"));
-            Assert.That(1.25m.ToText(Currency.TWD, Language.Chinese), Is.EqualTo("一元二角五分"));
+            Assert.That(123.ToText(Currency.TWD, Culture.ChineseTW), Is.EqualTo("壹佰貳拾參元整"));
+            Assert.That((-10000.065m).ToText("TWD", Culture.ChineseTW), Is.EqualTo("負壹萬元零柒分"));
+            Assert.That(1.25m.ToText(Currency.TWD, Language.Chinese), Is.EqualTo("壹元贰角伍分"));
         }
 
         [Test]
         public void WritesHongKongDollars()
         {
-            Assert.That(123.45m.ToText(Currency.HKD, Culture.HongKong), Is.EqualTo("一百二十三元四毫五仙"));
-            Assert.That((-10000.065m).ToText("HKD", Culture.HongKong), Is.EqualTo("負一萬元零七仙"));
-            Assert.That(10000.5m.ToText(Currency.HKD, Language.Chinese), Is.EqualTo("一万元五毫"));
-            Assert.That(1.995m.ToText(Currency.HKD, Culture.HongKong), Is.EqualTo("二元整"));
+            Assert.That(123.45m.ToText(Currency.HKD, Culture.ChineseHK), Is.EqualTo("壹佰貳拾參元肆角伍分"));
+            Assert.That((-10000.065m).ToText("HKD", Culture.ChineseHK), Is.EqualTo("負壹萬元零柒分"));
+            Assert.That(10000.5m.ToText(Currency.HKD, Language.Chinese), Is.EqualTo("壹万元伍角"));
+            Assert.That(1.995m.ToText(Currency.HKD, Culture.ChineseHK), Is.EqualTo("貳元整"));
 
             var options = new Options { SubUnitFormat = SubUnitFormat.Digits };
-            Assert.That(1.05m.ToText(Currency.HKD, Culture.HongKong, options), Is.EqualTo("一元05仙"));
+            Assert.That(1.05m.ToText(Currency.HKD, Culture.ChineseHK, options), Is.EqualTo("壹元05分"));
         }
 
-        [TestCase("105.06", "一百零五元零六分")]
-        [TestCase("-1.25", "负一元二角五分")]
-        [TestCase("0.05", "零元五分")]
-        [TestCase("1.20", "一元二角")]
-        [TestCase("1.995", "二元整")]
+        [TestCase("105.06", "壹佰零伍元零陆分")]
+        [TestCase("-1.25", "负壹元贰角伍分")]
+        [TestCase("0.05", "零元伍分")]
+        [TestCase("1.20", "壹元贰角")]
+        [TestCase("1.995", "贰元整")]
+        [TestCase("10", "壹拾元整")]
+        [TestCase("107000.53", "壹拾万柒仟元零伍角叁分")]
         [TestCase("-0.001", "零元整")]
         public void WritesRenminbi(string amount, string expected)
         {
             var value = decimal.Parse(amount, System.Globalization.CultureInfo.InvariantCulture);
-            Assert.That(value.ToText("CNY", Culture.China), Is.EqualTo(expected));
+            Assert.That(value.ToText("CNY", Culture.ChineseCN), Is.EqualTo(expected));
+        }
+
+        [TestCase(Currency.CNY, Culture.ChineseCN, "人民币壹拾元整")]
+        [TestCase(Currency.TWD, Culture.ChineseTW, "新臺幣壹拾元整")]
+        [TestCase(Currency.HKD, Culture.ChineseHK, "港幣壹拾元整")]
+        public void IncludesCurrencyPrefixOnRequest(string currency, string culture, string expected)
+        {
+            var options = new Options { IncludeChineseCurrencyPrefix = true };
+            Assert.That(10m.ToText(currency, culture, options), Is.EqualTo(expected));
         }
 
         [Test]
@@ -87,8 +98,8 @@ namespace Nut.Tests
             };
 
             Assert.That(1.999m.ToText(Currency.CNY, Language.Chinese, options), Is.EqualTo("1元99分"));
-            Assert.That(1.001m.ToText(Currency.CNY, Language.Chinese, options), Is.EqualTo("1元"));
-            Assert.That(1.ToText(Currency.CNY, Language.Chinese), Is.EqualTo("一元整"));
+            Assert.That(1.001m.ToText(Currency.CNY, Language.Chinese, options), Is.EqualTo("1元整"));
+            Assert.That(1.ToText(Currency.CNY, Language.Chinese), Is.EqualTo("壹元整"));
         }
 
         [Test]

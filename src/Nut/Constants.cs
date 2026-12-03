@@ -45,12 +45,12 @@
         public const string GermanDE = "de-DE";
         public const string Uzbek = "uz-UZ";
         public const string Latvian = "lv-LV";
-        public const string China = "zh-CN";
+        public const string ChineseCN = "zh-CN";
         public const string ChineseSimplified = "zh-Hans";
         public const string ChineseTraditional = "zh-Hant";
-        public const string Taiwan = "zh-TW";
-        public const string HongKong = "zh-HK";
-        public const string Macao = "zh-MO";
+        public const string ChineseTW = "zh-TW";
+        public const string ChineseHK = "zh-HK";
+        public const string ChineseMO = "zh-MO";
     }
 
     public static class Currency

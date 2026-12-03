@@ -49,12 +49,16 @@ resolve, but the codes above are the ones `CultureInfo` hands you.
 
 `Extensions.SupportedLanguages` returns the full list at runtime.
 
-Both Chinese scripts use ordinary numerals. For example, `100010001.ToText("zh-CN")`
+Plain numbers use ordinary numerals in both Chinese scripts. Currency amounts use financial numerals. For example, `100010001.ToText("zh-CN")`
 returns `一亿零一万零一` and `100010001.ToText("zh-Hant")` returns `一億零一萬零一`.
-For RMB, `105.06m.ToText(Currency.CNY, Language.Chinese)` returns `一百零五元零六分`.
-For New Taiwan dollars, `123m.ToText(Currency.TWD, Culture.Taiwan)` returns `一百二十三元整`.
-For Hong Kong dollars, `123.45m.ToText(Currency.HKD, Culture.HongKong)` returns `一百二十三元四毫五仙`.
-Both scripts support `CNY`, `TWD`, and `HKD`. For fractional amounts, `CNY` and `TWD` use 角 and 分, and `HKD` uses 毫 and 仙.
+For RMB, `105.06m.ToText(Currency.CNY, Language.Chinese)` returns `壹佰零伍元零陆分`.
+For New Taiwan dollars, `123m.ToText(Currency.TWD, Culture.ChineseTW)` returns `壹佰貳拾參元整`.
+For Hong Kong dollars, `123.45m.ToText(Currency.HKD, Culture.ChineseHK)` returns `壹佰貳拾參元肆角伍分`.
+Both scripts support `CNY`, `TWD`, and `HKD`. All three use 角 and 分 for fractional amounts and end whole amounts with 整.
+Set `Options.IncludeChineseCurrencyPrefix` to add the currency name when the form does
+not already print it.
+Use `Culture.ChineseCN`, `Culture.ChineseTW`, `Culture.ChineseHK`, or `Culture.ChineseMO`
+for the regional culture codes.
 
 ## Currencies
 
