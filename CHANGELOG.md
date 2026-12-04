@@ -14,7 +14,7 @@ version rather than a complete list.
 
 ### Added
 
-- Simplified and Traditional Chinese number formatting and financial numerals for CNY, TWD, and HKD.
+- Simplified and Traditional Chinese number formatting and financial numerals for CNY, TWD, and HKD. TWD amounts are formatted in whole yuan.
 
 ## [4.0.0] - 2026-07-29
 

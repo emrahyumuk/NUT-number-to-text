@@ -47,8 +47,15 @@ namespace Nut.Tests
         public void WritesNewTaiwanDollars()
         {
             Assert.That(123.ToText(Currency.TWD, Culture.ChineseTW), Is.EqualTo("壹佰貳拾參元整"));
-            Assert.That((-10000.065m).ToText("TWD", Culture.ChineseTW), Is.EqualTo("負壹萬元零柒分"));
-            Assert.That(1.25m.ToText(Currency.TWD, Language.Chinese), Is.EqualTo("壹元贰角伍分"));
+            Assert.That((-10000.5m).ToText("TWD", Culture.ChineseTW), Is.EqualTo("負壹萬零壹元整"));
+            Assert.That(1.499m.ToText(Currency.TWD, Language.Chinese), Is.EqualTo("壹元整"));
+            Assert.That(1.5m.ToText(Currency.TWD, Language.Chinese), Is.EqualTo("贰元整"));
+            Assert.That((-0.49m).ToText(Currency.TWD, Culture.ChineseTW), Is.EqualTo("零元整"));
+            Assert.Throws<ArgumentOutOfRangeException>(() =>
+                999999999999.5m.ToText(Currency.TWD, Culture.ChineseTW));
+
+            var options = new Options { SubUnitTruncated = true, SubUnitFormat = SubUnitFormat.Digits };
+            Assert.That(1.99m.ToText(Currency.TWD, Culture.ChineseTW, options), Is.EqualTo("壹元整"));
         }
 
         [Test]
