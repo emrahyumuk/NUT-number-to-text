@@ -116,18 +116,7 @@ namespace Nut.TextConverters
             }
 
             NumberLimitControl(num);
-            var amount = Math.Abs(num);
-            if (currencyCode == Currency.TWD)
-            {
-                amount = options.SubUnitTruncated
-                    ? Math.Truncate(amount)
-                    : Math.Round(amount, 0, MidpointRounding.AwayFromZero);
-                NumberLimitControl(amount);
-            }
-            else
-            {
-                amount = RoundCurrencyAmount(amount, options);
-            }
+            var amount = RoundCurrencyAmount(Math.Abs(num), options);
             if (options.SubUnitFormat == SubUnitFormat.Fraction)
                 throw new NotSupportedException($"SubUnitFormat.Fraction is not defined for {CultureName}.");
 
