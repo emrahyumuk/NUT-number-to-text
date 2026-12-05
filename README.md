@@ -38,7 +38,8 @@ Pass either the short code or the culture code. Matching ignores case.
 | Spanish | `es`, `es-ES` | | Turkish | `tr`, `tr-TR` |
 | Amharic | `am`, `am-ET` | | Ukrainian | `uk`, `uk-UA` |
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
-| Bulgarian | `bg`, `bg-BG` | | | |
+| Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
+| | | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -48,9 +49,20 @@ resolve, but the codes above are the ones `CultureInfo` hands you.
 
 `Extensions.SupportedLanguages` returns the full list at runtime.
 
+Plain numbers use ordinary numerals in both Chinese scripts. Currency amounts use financial numerals. For example, `100010001.ToText("zh-CN")`
+returns `一亿零一万零一` and `100010001.ToText("zh-Hant")` returns `一億零一萬零一`.
+For RMB, `105.06m.ToText(Currency.CNY, Language.Chinese)` returns `壹佰零伍元零陆分`.
+For New Taiwan dollars, `123m.ToText(Currency.TWD, Culture.ChineseTW)` returns `壹佰貳拾參元整`.
+For Hong Kong dollars, `123.45m.ToText(Currency.HKD, Culture.ChineseHK)` returns `壹佰貳拾參元肆角伍分`.
+Both scripts support `CNY`, `TWD`, and `HKD`. All three use 角 and 分 for fractional amounts and end whole amounts with 整.
+Set `Options.IncludeChineseCurrencyPrefix` to add the currency name when the form does
+not already print it.
+Use `Culture.ChineseCN`, `Culture.ChineseTW`, `Culture.ChineseHK`, or `Culture.ChineseMO`
+for the regional culture codes.
+
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -59,6 +71,8 @@ raises `NotSupportedException` rather than guessing at the wording:
 
 | Language | Missing |
 |---|---|
+| Simplified and Traditional Chinese | All except `CNY`, `TWD`, and `HKD` |
+| All other languages | `CNY`, `TWD`, `HKD` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |

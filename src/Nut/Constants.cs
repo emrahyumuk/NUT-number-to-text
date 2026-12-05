@@ -23,6 +23,7 @@
         public const string German = "de";
         public const string Uzbek = "uz";
         public const string Latvian = "lv";
+        public const string Chinese = "zh";
     }
 
     public static class Culture
@@ -44,6 +45,12 @@
         public const string GermanDE = "de-DE";
         public const string Uzbek = "uz-UZ";
         public const string Latvian = "lv-LV";
+        public const string ChineseCN = "zh-CN";
+        public const string ChineseSimplified = "zh-Hans";
+        public const string ChineseTraditional = "zh-Hant";
+        public const string ChineseTW = "zh-TW";
+        public const string ChineseHK = "zh-HK";
+        public const string ChineseMO = "zh-MO";
     }
 
     public static class Currency
@@ -64,5 +71,8 @@
         public const string BRL = "brl";
         public const string UZS = "uzs";
         public const string GBP = "gbp";
+        public const string CNY = "cny";
+        public const string TWD = "twd";
+        public const string HKD = "hkd";
     }
 }
