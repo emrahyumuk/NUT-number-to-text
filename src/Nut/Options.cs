@@ -25,6 +25,12 @@
             get { return _subUnitFormat ?? (SubUnitNotConvertedToText ? SubUnitFormat.Digits : SubUnitFormat.Words); }
             set { _subUnitFormat = value; }
         }
+        /// <summary>
+        /// Include the currency name before a Chinese amount in words. Leave off when the
+        /// form already prints the currency name.
+        /// </summary>
+        public bool IncludeChineseCurrencyPrefix { get; set; }
+
         public bool SubUnitZeroNotDisplayed { get; set; }
         public bool MainUnitFirstCharUpper { get; set; }
         public bool SubUnitFirstCharUpper { get; set; }

@@ -50,6 +50,13 @@ namespace Nut
                 { Culture.Latvian, LatvianConverter.Instance },
                 { Language.Uzbek, UzbekConverter.Instance },
                 { Culture.Uzbek, UzbekConverter.Instance },
+                { Language.Chinese, ChineseConverter.Instance },
+                { Culture.ChineseCN, ChineseConverter.Instance },
+                { Culture.ChineseSimplified, ChineseConverter.Instance },
+                { Culture.ChineseTraditional, ChineseConverter.TraditionalInstance },
+                { Culture.ChineseTW, ChineseConverter.TraditionalInstance },
+                { Culture.ChineseHK, ChineseConverter.TraditionalInstance },
+                { Culture.ChineseMO, ChineseConverter.TraditionalInstance },
                 { Language.Amharic, AmharicConverter.Instance },
                 { Culture.EthiopianAM, AmharicConverter.Instance },
             };

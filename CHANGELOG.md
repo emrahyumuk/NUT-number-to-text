@@ -12,6 +12,10 @@ version rather than a complete list.
 
 ## [Unreleased]
 
+### Added
+
+- Simplified and Traditional Chinese number formatting and financial numerals for CNY, TWD, and HKD.
+
 ## [4.0.0] - 2026-07-29
 
 Every change below alters produced text, so this is **4.0.0** rather than a minor release.

@@ -133,7 +133,7 @@ namespace Nut.TextConverters
     /// other way round let Convert.ToInt64 raise OverflowException above 2^63, which is not
     /// the exception this library documents.
     /// </summary>
-    private static void NumberLimitControl(decimal num)
+    protected static void NumberLimitControl(decimal num)
     {
       // Checked on both sides so that negating below cannot overflow at long.MinValue.
       if (num >= Parameters.NumberLimit || num <= -Parameters.NumberLimit)
@@ -180,21 +180,7 @@ namespace Nut.TextConverters
       var isNegative = num < 0;
       if (isNegative) num = -num;
 
-      // Reduce to the sub-unit before splitting the number into text. Without this a third
-      // decimal was read as whole sub-units (123.456 became "four hundred fifty six
-      // cents"), and because decimal preserves trailing zeros, 1.100 and 1.10 disagreed.
-      // Rounding away from zero is the convention for money and carries into the main unit
-      // where it should: 1.999 is two. Truncating is available for callers who need the
-      // digits dropped rather than carried.
-      num = options.SubUnitTruncated
-        ? Math.Truncate(num * 100) / 100
-        : Math.Round(num, 2, MidpointRounding.AwayFromZero);
-
-      // Rounding can carry an in-range amount over the limit — 999999999999.995 becomes a
-      // trillion — and only one of the two output paths converts to long afterwards, so
-      // the check below is the only thing standing between that and a rendered amount the
-      // library says it cannot produce.
-      NumberLimitControl(num);
+      num = RoundCurrencyAmount(num, options);
 
       // An amount too small to register, like -0.001, rounds to zero; "minus zero" is not
       // an amount anyone writes.
@@ -283,6 +269,26 @@ namespace Nut.TextConverters
 
       var sign = options.MainUnitFirstCharUpper ? NegativeSign.ToFirstLetterUpper(CultureName) : NegativeSign;
       return sign + " " + text;
+    }
+
+    protected static decimal RoundCurrencyAmount(decimal num, Options options)
+    {
+      // Reduce to the sub-unit before splitting the number into text. Without this a third
+      // decimal was read as whole sub-units (123.456 became "four hundred fifty six
+      // cents"), and because decimal preserves trailing zeros, 1.100 and 1.10 disagreed.
+      // Rounding away from zero is the convention for money and carries into the main unit
+      // where it should: 1.999 is two. Truncating is available for callers who need the
+      // digits dropped rather than carried.
+      num = options.SubUnitTruncated
+        ? Math.Truncate(num * 100) / 100
+        : Math.Round(num, 2, MidpointRounding.AwayFromZero);
+
+      // Rounding can carry an in-range amount over the limit — 999999999999.995 becomes a
+      // trillion — and only one of the two output paths converts to long afterwards, so
+      // the check below is the only thing standing between that and a rendered amount the
+      // library says it cannot produce.
+      NumberLimitControl(num);
+      return num;
     }
 
     protected virtual string GetCurrencyText(long num, CurrencyModel currency)
