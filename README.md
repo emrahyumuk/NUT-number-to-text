@@ -39,7 +39,7 @@ Pass either the short code or the culture code. Matching ignores case.
 | Amharic | `am`, `am-ET` | | Ukrainian | `uk`, `uk-UA` |
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
 | Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
-| | | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
+| Thai | `th`, `th-TH` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -65,9 +65,14 @@ and end a whole amount with 整, which stays even under `SubUnitZeroNotDisplayed
 the forms require it. The regional cultures have constants: `Culture.ChineseCN`,
 `Culture.ChineseTW`, `Culture.ChineseHK` and `Culture.ChineseMO`.
 
+Thai uses บาท for baht and สตางค์ for satang. For example,
+`21.25m.ToText(Currency.THB, Culture.Thai)` returns `ยี่สิบเอ็ดบาทยี่สิบห้าสตางค์`.
+Whole amounts end in บาทถ้วน, and fractional amounts below one baht can be written
+as satang alone. THB uses the existing two-decimal rounding and truncation options.
+
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `THB`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -77,7 +82,8 @@ raises `NotSupportedException` rather than guessing at the wording:
 | Language | Missing |
 |---|---|
 | Simplified and Traditional Chinese | All except `CNY`, `TWD`, and `HKD` |
-| All other languages | `CNY`, `TWD`, `HKD` |
+| Thai | All except `THB` |
+| Languages other than Chinese and Thai | `CNY`, `TWD`, `HKD`, `THB` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |
