@@ -49,16 +49,21 @@ resolve, but the codes above are the ones `CultureInfo` hands you.
 
 `Extensions.SupportedLanguages` returns the full list at runtime.
 
-Plain numbers use ordinary numerals in both Chinese scripts. Currency amounts use financial numerals. For example, `100010001.ToText("zh-CN")`
-returns `一亿零一万零一` and `100010001.ToText("zh-Hant")` returns `一億零一萬零一`.
-For RMB, `105.06m.ToText(Currency.CNY, Language.Chinese)` returns `壹佰零伍元零陆分`.
-For New Taiwan dollars, `123m.ToText(Currency.TWD, Culture.ChineseTW)` returns `壹佰貳拾參元整`.
-For Hong Kong dollars, `123.45m.ToText(Currency.HKD, Culture.ChineseHK)` returns `壹佰貳拾參元肆角伍分`.
-Both scripts support `CNY`, `TWD`, and `HKD`. All three use 角 and 分 for fractional amounts and end whole amounts with 整.
-Set `Options.IncludeChineseCurrencyPrefix` to add the currency name when the form does
-not already print it.
-Use `Culture.ChineseCN`, `Culture.ChineseTW`, `Culture.ChineseHK`, or `Culture.ChineseMO`
-for the regional culture codes.
+Chinese writes plain numbers in ordinary numerals and amounts in the financial numerals
+(大写) that cheques and payment forms require:
+
+```csharp
+100010001.ToText("zh-CN");                        // 一亿零一万零一
+100010001.ToText("zh-Hant");                      // 一億零一萬零一
+105.06m.ToText(Currency.CNY, Language.Chinese);   // 壹佰零伍元零陆分
+123m.ToText(Currency.TWD, Culture.ChineseTW);     // 壹佰貳拾參元整
+123.45m.ToText(Currency.HKD, Culture.ChineseHK);  // 壹佰貳拾參元肆角伍分
+```
+
+`CNY`, `TWD` and `HKD` work in both scripts. All three use 角 and 分 for the fraction
+and end a whole amount with 整, which stays even under `SubUnitZeroNotDisplayed` because
+the forms require it. The regional cultures have constants: `Culture.ChineseCN`,
+`Culture.ChineseTW`, `Culture.ChineseHK` and `Culture.ChineseMO`.
 
 ## Currencies
 
@@ -105,6 +110,7 @@ var options = new Options { MainUnitFirstCharUpper = true, CurrencyFirstCharUppe
 | `SubUnitZeroNotDisplayed` | Drops the fractional part when it is zero |
 | `SubUnitFormat` | `Words` (default), `Digits`, or `Fraction` — see below |
 | `SubUnitTruncated` | Cuts extra decimals instead of rounding them |
+| `IncludeChineseCurrencyPrefix` | Chinese only: writes 人民币, 新臺幣 or 港幣 before the amount |
 
 ### Writing the fraction the way cheques do
 
@@ -154,6 +160,17 @@ var options = new Options { MainUnitFirstCharUpper = true };
 // Сто п'ять гривень п'ятдесят копійок
 ```
 
+**Chinese cheques and payment forms** must carry 人民币 directly in front of the amount
+in words, and where the form does not print it, it has to be written in — PBOC, 支付结算办法,
+Annex 1 正确填写票据和结算凭证的基本规定, item 4. Pass `IncludeChineseCurrencyPrefix` in that
+case, and leave it off when the form already prints it.
+
+```csharp
+var options = new Options { IncludeChineseCurrencyPrefix = true };
+107000.53m.ToText(Currency.CNY, Culture.ChineseCN, options);
+// 人民币壹拾万柒仟元零伍角叁分
+```
+
 **Range.** Magnitudes below one trillion. Beyond that raises `ArgumentOutOfRangeException`.
 Rounding counts: an amount that crosses the limit only after being rounded to the sub-unit
 raises it too.
@@ -194,6 +211,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [IlyashenkoA](https://github.com/IlyashenkoA) — GBP currency, Latvian language
 - [Stepami](https://github.com/Stepami) — Russian gender fixes, RUR
 - [fulviocanducci](https://github.com/fulviocanducci) — Portuguese separator
+- [tonyqus](https://github.com/tonyqus) — Chinese language and currency (CNY, TWD, HKD)
 
 ## Licence
 

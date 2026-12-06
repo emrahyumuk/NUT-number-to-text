@@ -12,9 +12,30 @@ version rather than a complete list.
 
 ## [Unreleased]
 
+Nothing below changes existing output. The behaviour snapshot, every language and currency
+4.0.0 had over a spread of amounts, shows no changed row.
+
 ### Added
 
-- Simplified and Traditional Chinese number formatting and financial numerals for CNY, TWD, and HKD.
+- **Simplified and Traditional Chinese**, contributed by
+  [tonyqus](https://github.com/tonyqus) in
+  [#71](https://github.com/emrahyumuk/NUT-number-to-text/pull/71). Codes `zh`, `zh-CN`,
+  `zh-Hans` for Simplified and `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` for Traditional, with
+  `Language.Chinese` and `Culture.ChineseCN`, `ChineseSimplified`, `ChineseTraditional`,
+  `ChineseTW`, `ChineseHK` and `ChineseMO`. Plain numbers use ordinary numerals
+  (一百零五); amounts use the financial numerals (壹佰零伍元) that the PBOC's rules for
+  filling in cheques and payment forms require, and the six worked examples in those rules
+  come out as written there.
+
+- **CNY, TWD and HKD**, in Chinese only. Every other language raises
+  `NotSupportedException` for them, and Chinese does for every other currency.
+
+- `Options.IncludeChineseCurrencyPrefix` writes 人民币, 新臺幣 or 港幣 before the amount.
+  Off by default: a form that already prints 人民币 should not get it twice.
+
+- For custom converters: `BaseConverter.NumberLimitControl` is now `protected` rather than
+  `private`, and `BaseConverter.RoundCurrencyAmount` is new, so a subclass can apply the
+  same limit and rounding as the built-in languages.
 
 ## [4.0.0] - 2026-07-29
 
