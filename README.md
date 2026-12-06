@@ -39,7 +39,7 @@ Pass either the short code or the culture code. Matching ignores case.
 | Amharic | `am`, `am-ET` | | Ukrainian | `uk`, `uk-UA` |
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
 | Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
-| | | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
+| Malay | `ms`, `ms-MY` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -65,9 +65,14 @@ and end a whole amount with 整, which stays even under `SubUnitZeroNotDisplayed
 the forms require it. The regional cultures have constants: `Culture.ChineseCN`,
 `Culture.ChineseTW`, `Culture.ChineseHK` and `Culture.ChineseMO`.
 
+Malay uses ringgit and sen joined by `dan`. For example,
+`1765.50m.ToText(Currency.MYR, Culture.Malay)` returns
+`seribu tujuh ratus enam puluh lima ringgit dan lima puluh sen`.
+Set `Options.SubUnitZeroNotDisplayed` to omit zero sen from whole amounts.
+
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `MYR`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -77,7 +82,8 @@ raises `NotSupportedException` rather than guessing at the wording:
 | Language | Missing |
 |---|---|
 | Simplified and Traditional Chinese | All except `CNY`, `TWD`, and `HKD` |
-| All other languages | `CNY`, `TWD`, `HKD` |
+| Malay | All except `MYR` |
+| Languages other than Chinese and Malay | `CNY`, `TWD`, `HKD`, `MYR` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |
