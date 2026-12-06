@@ -194,6 +194,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [IlyashenkoA](https://github.com/IlyashenkoA) — GBP currency, Latvian language
 - [Stepami](https://github.com/Stepami) — Russian gender fixes, RUR
 - [fulviocanducci](https://github.com/fulviocanducci) — Portuguese separator
+- [tonyqus](https://github.com/tonyqus) — Chinese language and currency (CNY, TWD, HKD)
 
 ## Licence
 
