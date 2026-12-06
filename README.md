@@ -39,7 +39,7 @@ Pass either the short code or the culture code. Matching ignores case.
 | Amharic | `am`, `am-ET` | | Ukrainian | `uk`, `uk-UA` |
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
 | Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
-| | | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
+| Japanese | `ja`, `ja-JP` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -65,9 +65,15 @@ and end a whole amount with 整, which stays even under `SubUnitZeroNotDisplayed
 the forms require it. The regional cultures have constants: `Culture.ChineseCN`,
 `Culture.ChineseTW`, `Culture.ChineseHK` and `Culture.ChineseMO`.
 
+Japanese uses kanji for numbers and appends 円 for yen amounts. For example,
+`100010001.ToText(Culture.Japanese)` returns `一億一万一`, and
+`123.50m.ToText(Currency.JPY, Culture.Japanese)` returns `百二十四円`.
+JPY rounds to whole yen, with midpoints rounded away from zero.
+Set `Options.SubUnitTruncated` to truncate to whole yen.
+
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `JPY`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -77,7 +83,8 @@ raises `NotSupportedException` rather than guessing at the wording:
 | Language | Missing |
 |---|---|
 | Simplified and Traditional Chinese | All except `CNY`, `TWD`, and `HKD` |
-| All other languages | `CNY`, `TWD`, `HKD` |
+| Japanese | All except `JPY` |
+| Languages other than Chinese and Japanese | `CNY`, `TWD`, `HKD`, `JPY` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |

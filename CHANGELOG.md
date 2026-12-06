@@ -12,6 +12,10 @@ version rather than a complete list.
 
 ## [Unreleased]
 
+### Added
+
+- Japanese number formatting (`ja`, `ja-JP`) and whole-yen amounts (`JPY`).
+
 ## [4.1.0] - 2026-12-06
 
 Nothing below changes existing output. The behaviour snapshot, every language and currency

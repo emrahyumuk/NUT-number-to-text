@@ -8,9 +8,9 @@
     <Description>Number To Text Converter
 Money To Text Converter
 
-Supported Languages: English, Spanish, French, German, Turkish, Russian, Ukrainian, Bulgarian, Amharic, Polish, Belarussian, Portuguese, Uzbek, Latvian, Simplified Chinese, Traditional Chinese.
+Supported Languages: English, Spanish, French, German, Turkish, Russian, Ukrainian, Bulgarian, Amharic, Polish, Belarussian, Portuguese, Uzbek, Latvian, Simplified Chinese, Traditional Chinese, Japanese.
 
-Supported Currencies: EUR, USD, GBP, RUB, TRY, UAH, BGN, ETB, PLN, BYN, ARS, BRL, UZS, CNY, TWD, HKD.
+Supported Currencies: EUR, USD, GBP, RUB, TRY, UAH, BGN, ETB, PLN, BYN, ARS, BRL, UZS, CNY, TWD, HKD, JPY.
 
 Number Limit: 1 trillion</Description>
     <PackageProjectUrl>https://github.com/emrahyumuk/NUT-number-to-text</PackageProjectUrl>
@@ -18,7 +18,7 @@ Number Limit: 1 trillion</Description>
     <RepositoryUrl>https://github.com/emrahyumuk/NUT-number-to-text</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageTags>number-to-text;number-to-words;money-to-words;amount-in-words;spell-number;currency;invoice;cheque;localization;english;french;german;spanish;portuguese;turkish;russian;ukrainian;belarusian;bulgarian;polish;latvian;uzbek;amharic;chinese;EUR;USD;GBP;RUB;TRY;UAH;BGN;ETB;PLN;BYN;ARS;BRL;UZS;CNY;TWD;HKD</PackageTags>
+    <PackageTags>number-to-text;number-to-words;money-to-words;amount-in-words;spell-number;currency;invoice;cheque;localization;english;french;german;spanish;portuguese;turkish;russian;ukrainian;belarusian;bulgarian;polish;latvian;uzbek;amharic;chinese;japanese;EUR;USD;GBP;RUB;TRY;UAH;BGN;ETB;PLN;BYN;ARS;BRL;UZS;CNY;TWD;HKD;JPY</PackageTags>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\"/>
