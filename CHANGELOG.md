@@ -12,6 +12,8 @@ version rather than a complete list.
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-06
+
 Nothing below changes existing output. The behaviour snapshot, every language and currency
 4.0.0 had over a spread of amounts, shows no changed row.
 
@@ -445,7 +447,8 @@ Initial release, with English, Spanish and Turkish.
 <!-- Bulgarian (2017) shipped between 2.4.2 and 3.0.0; the exact version is not
      recoverable from the available history. -->
 
-[Unreleased]: https://github.com/emrahyumuk/NUT-number-to-text/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/emrahyumuk/NUT-number-to-text/compare/v4.1.0...HEAD
+[4.1.0]: https://www.nuget.org/packages/Nut/4.1.0
 [4.0.0]: https://www.nuget.org/packages/Nut/4.0.0
 [3.5.0]: https://github.com/emrahyumuk/NUT-number-to-text/releases/tag/v3.5.0
 [3.4.1]: https://www.nuget.org/packages/Nut/3.4.1
