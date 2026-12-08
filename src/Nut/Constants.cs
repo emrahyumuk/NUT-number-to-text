@@ -24,6 +24,7 @@
         public const string Uzbek = "uz";
         public const string Latvian = "lv";
         public const string Chinese = "zh";
+        public const string Malay = "ms";
     }
 
     public static class Culture
@@ -51,6 +52,7 @@
         public const string ChineseTW = "zh-TW";
         public const string ChineseHK = "zh-HK";
         public const string ChineseMO = "zh-MO";
+        public const string Malay = "ms-MY";
     }
 
     public static class Currency
@@ -74,5 +76,6 @@
         public const string CNY = "cny";
         public const string TWD = "twd";
         public const string HKD = "hkd";
+        public const string MYR = "myr";
     }
 }

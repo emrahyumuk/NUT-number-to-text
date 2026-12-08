@@ -12,6 +12,10 @@ version rather than a complete list.
 
 ## [Unreleased]
 
+### Added
+
+- Malay number formatting (`ms`, `ms-MY`) and Malaysian ringgit amounts (`MYR`).
+
 ## [4.1.0] - 2026-12-06
 
 Nothing below changes existing output. The behaviour snapshot, every language and currency
