@@ -39,7 +39,8 @@ Pass either the short code or the culture code. Matching ignores case.
 | Amharic | `am`, `am-ET` | | Ukrainian | `uk`, `uk-UA` |
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
 | Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
-| Malay | `ms`, `ms-MY` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
+| Thai | `th`, `th-TH` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
+| Malay | `ms`, `ms-MY` | | | |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -65,6 +66,11 @@ and end a whole amount with 整, which stays even under `SubUnitZeroNotDisplayed
 the forms require it. The regional cultures have constants: `Culture.ChineseCN`,
 `Culture.ChineseTW`, `Culture.ChineseHK` and `Culture.ChineseMO`.
 
+Thai uses บาท for baht and สตางค์ for satang. For example,
+`21.25m.ToText(Currency.THB, Culture.Thai)` returns `ยี่สิบเอ็ดบาทยี่สิบห้าสตางค์`.
+Whole amounts end in บาทถ้วน, and fractional amounts below one baht can be written
+as satang alone. THB uses the existing two-decimal rounding and truncation options.
+
 Malay uses ringgit and sen joined by `dan`. For example,
 `1765.50m.ToText(Currency.MYR, Culture.Malay)` returns
 `seribu tujuh ratus enam puluh lima ringgit dan lima puluh sen`.
@@ -72,7 +78,7 @@ Set `Options.SubUnitZeroNotDisplayed` to omit zero sen from whole amounts.
 
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `MYR`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `THB` `MYR`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -82,8 +88,9 @@ raises `NotSupportedException` rather than guessing at the wording:
 | Language | Missing |
 |---|---|
 | Simplified and Traditional Chinese | All except `CNY`, `TWD`, and `HKD` |
+| Thai | All except `THB` |
 | Malay | All except `MYR` |
-| Languages other than Chinese and Malay | `CNY`, `TWD`, `HKD`, `MYR` |
+| Languages other than Chinese, Thai and Malay | `CNY`, `TWD`, `HKD`, `THB`, `MYR` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |
