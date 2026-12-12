@@ -15,6 +15,7 @@ version rather than a complete list.
 ### Added
 
 - Thai number formatting (`th`, `th-TH`) and Thai baht amounts (`THB`).
+- Malay number formatting (`ms`, `ms-MY`) and Malaysian ringgit amounts (`MYR`).
 
 ## [4.1.0] - 2026-12-06
 

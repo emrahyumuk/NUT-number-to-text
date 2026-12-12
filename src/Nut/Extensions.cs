@@ -59,6 +59,8 @@ namespace Nut
                 { Culture.ChineseMO, ChineseConverter.TraditionalInstance },
                 { Language.Thai, ThaiConverter.Instance },
                 { Culture.Thai, ThaiConverter.Instance },
+                { Language.Malay, MalayConverter.Instance },
+                { Culture.Malay, MalayConverter.Instance },
                 { Language.Amharic, AmharicConverter.Instance },
                 { Culture.EthiopianAM, AmharicConverter.Instance },
             };
