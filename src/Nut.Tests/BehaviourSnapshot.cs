@@ -28,6 +28,8 @@ namespace Nut.Tests
             Language.Portuguese, Language.Turkish, Language.Russian, Language.Ukrainian,
             Language.Belarusian, Language.Bulgarian, Language.Polish, Language.Amharic,
             Language.Uzbek, Language.Latvian, Culture.EnglishGB, Language.Chinese, Culture.ChineseTW,
+            Language.Thai,
+            Language.Malay,
             Language.Japanese,
         };
 
@@ -35,7 +37,7 @@ namespace Nut.Tests
         {
             Currency.EUR, Currency.USD, Currency.RUB, Currency.TRY, Currency.UAH,
             Currency.BGN, Currency.ETB, Currency.PLN, Currency.BYN, Currency.ARS, Currency.BRL,
-            Currency.UZS, Currency.GBP, Currency.CNY, Currency.TWD, Currency.HKD, Currency.JPY,
+            Currency.UZS, Currency.GBP, Currency.CNY, Currency.TWD, Currency.HKD, Currency.THB, Currency.MYR, Currency.JPY,
         };
 
         private static readonly decimal[] Amounts =

@@ -5,7 +5,7 @@
 [![CI](https://github.com/emrahyumuk/NUT-number-to-text/actions/workflows/ci.yml/badge.svg)](https://github.com/emrahyumuk/NUT-number-to-text/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENCE)
 
-Writes numbers and money amounts as words, in 14 languages — for the *amount in words*
+Writes numbers and money amounts as words, in 17 languages — for the *amount in words*
 field on invoices, cheques and contracts.
 
 ```csharp
@@ -39,7 +39,8 @@ Pass either the short code or the culture code. Matching ignores case.
 | Amharic | `am`, `am-ET` | | Ukrainian | `uk`, `uk-UA` |
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
 | Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
-| Japanese | `ja`, `ja-JP` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
+| Thai | `th`, `th-TH` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
+| Malay | `ms`, `ms-MY` | | Japanese | `ja`, `ja-JP` |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -65,6 +66,17 @@ and end a whole amount with 整, which stays even under `SubUnitZeroNotDisplayed
 the forms require it. The regional cultures have constants: `Culture.ChineseCN`,
 `Culture.ChineseTW`, `Culture.ChineseHK` and `Culture.ChineseMO`.
 
+Thai uses บาท for baht and สตางค์ for satang. For example,
+`21.25m.ToText(Currency.THB, Culture.Thai)` returns `ยี่สิบเอ็ดบาทยี่สิบห้าสตางค์`.
+Whole amounts end in บาทถ้วน, which stays even under `SubUnitZeroNotDisplayed`, and
+amounts below one baht are written as satang alone. THB uses the existing two-decimal
+rounding and truncation options.
+
+Malay uses ringgit and sen joined by `dan`. For example,
+`1765.50m.ToText(Currency.MYR, Culture.Malay)` returns
+`seribu tujuh ratus enam puluh lima ringgit dan lima puluh sen`.
+Set `Options.SubUnitZeroNotDisplayed` to omit zero sen from whole amounts.
+
 Japanese uses kanji for numbers and appends 円 for yen amounts. For example,
 `100010001.ToText(Culture.Japanese)` returns `一億一万一`, and
 `123.50m.ToText(Currency.JPY, Culture.Japanese)` returns `百二十四円`.
@@ -73,7 +85,7 @@ Set `Options.SubUnitTruncated` to truncate to whole yen.
 
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `JPY`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `THB` `MYR` `JPY`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -83,8 +95,10 @@ raises `NotSupportedException` rather than guessing at the wording:
 | Language | Missing |
 |---|---|
 | Simplified and Traditional Chinese | All except `CNY`, `TWD`, and `HKD` |
+| Thai | All except `THB` |
+| Malay | All except `MYR` |
 | Japanese | All except `JPY` |
-| Languages other than Chinese and Japanese | `CNY`, `TWD`, `HKD`, `JPY` |
+| Languages other than Chinese, Thai, Malay and Japanese | `CNY`, `TWD`, `HKD`, `THB`, `MYR`, `JPY` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |
@@ -218,7 +232,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [IlyashenkoA](https://github.com/IlyashenkoA) — GBP currency, Latvian language
 - [Stepami](https://github.com/Stepami) — Russian gender fixes, RUR
 - [fulviocanducci](https://github.com/fulviocanducci) — Portuguese separator
-- [tonyqus](https://github.com/tonyqus) — Chinese language and currency (CNY, TWD, HKD)
+- [tonyqus](https://github.com/tonyqus) — Chinese, Thai and Malay languages and currencies (CNY, TWD, HKD, THB, MYR)
 
 ## Licence
 

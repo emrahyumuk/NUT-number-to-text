@@ -24,6 +24,8 @@
         public const string Uzbek = "uz";
         public const string Latvian = "lv";
         public const string Chinese = "zh";
+        public const string Thai = "th";
+        public const string Malay = "ms";
         public const string Japanese = "ja";
     }
 
@@ -52,6 +54,8 @@
         public const string ChineseTW = "zh-TW";
         public const string ChineseHK = "zh-HK";
         public const string ChineseMO = "zh-MO";
+        public const string Thai = "th-TH";
+        public const string Malay = "ms-MY";
         public const string Japanese = "ja-JP";
     }
 
@@ -76,6 +80,8 @@
         public const string CNY = "cny";
         public const string TWD = "twd";
         public const string HKD = "hkd";
+        public const string THB = "thb";
+        public const string MYR = "myr";
         public const string JPY = "jpy";
     }
 }
