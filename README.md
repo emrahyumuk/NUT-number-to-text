@@ -5,7 +5,7 @@
 [![CI](https://github.com/emrahyumuk/NUT-number-to-text/actions/workflows/ci.yml/badge.svg)](https://github.com/emrahyumuk/NUT-number-to-text/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENCE)
 
-Writes numbers and money amounts as words, in 14 languages — for the *amount in words*
+Writes numbers and money amounts as words, in 17 languages — for the *amount in words*
 field on invoices, cheques and contracts.
 
 ```csharp
@@ -68,8 +68,9 @@ the forms require it. The regional cultures have constants: `Culture.ChineseCN`,
 
 Thai uses บาท for baht and สตางค์ for satang. For example,
 `21.25m.ToText(Currency.THB, Culture.Thai)` returns `ยี่สิบเอ็ดบาทยี่สิบห้าสตางค์`.
-Whole amounts end in บาทถ้วน, and fractional amounts below one baht can be written
-as satang alone. THB uses the existing two-decimal rounding and truncation options.
+Whole amounts end in บาทถ้วน, which stays even under `SubUnitZeroNotDisplayed`, and
+amounts below one baht are written as satang alone. THB uses the existing two-decimal
+rounding and truncation options.
 
 Malay uses ringgit and sen joined by `dan`. For example,
 `1765.50m.ToText(Currency.MYR, Culture.Malay)` returns
@@ -224,7 +225,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 - [IlyashenkoA](https://github.com/IlyashenkoA) — GBP currency, Latvian language
 - [Stepami](https://github.com/Stepami) — Russian gender fixes, RUR
 - [fulviocanducci](https://github.com/fulviocanducci) — Portuguese separator
-- [tonyqus](https://github.com/tonyqus) — Chinese language and currency (CNY, TWD, HKD)
+- [tonyqus](https://github.com/tonyqus) — Chinese, Thai and Malay languages and currencies (CNY, TWD, HKD, THB, MYR)
 
 ## Licence
 
