@@ -12,10 +12,33 @@ version rather than a complete list.
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-12-12
+
+Nothing below changes existing output. The behaviour snapshot, every language and currency
+4.1.0 had over a spread of amounts, shows no changed row.
+
 ### Added
 
-- Thai number formatting (`th`, `th-TH`) and Thai baht amounts (`THB`).
-- Malay number formatting (`ms`, `ms-MY`) and Malaysian ringgit amounts (`MYR`).
+- **Thai**, contributed by [tonyqus](https://github.com/tonyqus) in
+  [#75](https://github.com/emrahyumuk/NUT-number-to-text/pull/75). Codes `th` and `th-TH`,
+  with `Language.Thai` and `Culture.Thai`. A final 1 after a higher place is written เอ็ด
+  (สิบเอ็ด, หนึ่งร้อยเอ็ด, หนึ่งล้านเอ็ด), the reading the Royal Institute gives.
+
+- **THB**, in Thai only. A whole amount ends in บาทถ้วน, which stays even under
+  `SubUnitZeroNotDisplayed`, and an amount below one baht is written in satang alone
+  (ห้าสิบสตางค์).
+
+- **Malay**, contributed by [tonyqus](https://github.com/tonyqus) in
+  [#76](https://github.com/emrahyumuk/NUT-number-to-text/pull/76). Codes `ms` and `ms-MY`,
+  with `Language.Malay` and `Culture.Malay`.
+
+- **MYR**, in Malay only, as *ringgit dan … sen*: `1765.50` reads *seribu tujuh ratus enam
+  puluh lima ringgit dan lima puluh sen*, the wording Dewan Bahasa dan Pustaka gives for
+  that amount. The *Ringgit Malaysia:* in front and *sahaja* at the end that forms carry
+  are left to the form.
+
+Every other language raises `NotSupportedException` for THB and MYR, and Thai and Malay do
+for every other currency.
 
 ## [4.1.0] - 2026-12-06
 
@@ -452,7 +475,8 @@ Initial release, with English, Spanish and Turkish.
 <!-- Bulgarian (2017) shipped between 2.4.2 and 3.0.0; the exact version is not
      recoverable from the available history. -->
 
-[Unreleased]: https://github.com/emrahyumuk/NUT-number-to-text/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/emrahyumuk/NUT-number-to-text/compare/v4.2.0...HEAD
+[4.2.0]: https://www.nuget.org/packages/Nut/4.2.0
 [4.1.0]: https://www.nuget.org/packages/Nut/4.1.0
 [4.0.0]: https://www.nuget.org/packages/Nut/4.0.0
 [3.5.0]: https://github.com/emrahyumuk/NUT-number-to-text/releases/tag/v3.5.0
