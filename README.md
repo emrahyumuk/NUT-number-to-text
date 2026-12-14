@@ -77,11 +77,11 @@ Malay uses ringgit and sen joined by `dan`. For example,
 `seribu tujuh ratus enam puluh lima ringgit dan lima puluh sen`.
 Set `Options.SubUnitZeroNotDisplayed` to omit zero sen from whole amounts.
 
-Japanese uses kanji for numbers and appends 円 for yen amounts. For example,
-`100010001.ToText(Culture.Japanese)` returns `一億一万一`, and
-`123.50m.ToText(Currency.JPY, Culture.Japanese)` returns `百二十四円`.
-JPY rounds to whole yen, with midpoints rounded away from zero.
-Set `Options.SubUnitTruncated` to truncate to whole yen.
+Japanese uses ordinary kanji for integers and financial kanji for yen amounts.
+`10000000.ToText(Culture.Japanese)` returns `一千万`, and
+`123m.ToText(Currency.JPY, Culture.Japanese)` returns `金壱百弐拾参円`.
+JPY amounts with a fractional part throw `ArgumentException`. Set
+`Options.SubUnitTruncated` to discard the fraction explicitly. Zero yen is written `金零円`.
 
 ## Currencies
 

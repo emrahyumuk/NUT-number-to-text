@@ -88,6 +88,13 @@ namespace Nut.Tests
                     sb.Append("plain\t").Append(lang).Append('\t').Append(n).Append('\t')
                       .Append(n.ToText(lang)).Append('\n');
 
+                if (lang == Language.Japanese)
+                {
+                    foreach (var n in new[] { 10000000L, 100000000000L })
+                        sb.Append("plain\t").Append(lang).Append('\t').Append(n).Append('\t')
+                          .Append(n.ToText(lang)).Append('\n');
+                }
+
                 foreach (var currency in Currencies)
                     foreach (var amount in Amounts)
                     {

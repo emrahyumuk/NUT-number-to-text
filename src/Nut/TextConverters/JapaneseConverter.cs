@@ -9,7 +9,9 @@ namespace Nut.TextConverters
         public static readonly JapaneseConverter Instance = new JapaneseConverter();
 
         private const string Digits = "〇一二三四五六七八九";
+        private const string FinancialDigits = "零壱弐参四五六七八九";
         private const string PlaceUnits = " 十百千";
+        private const string FinancialPlaceUnits = " 拾百千";
         private static readonly string[] GroupUnits = { "", "万", "億" };
 
         public override string CultureName => Culture.Japanese;
@@ -18,7 +20,14 @@ namespace Nut.TextConverters
         public override string ToText(long num, GenderGroup genderGroup = GenderGroup.None)
         {
             NumberLimitControl(num);
-            if (num == 0) return Digits[0].ToString();
+            return FormatNumber(num, financial: false);
+        }
+
+        private string FormatNumber(long num, bool financial)
+        {
+            var digits = financial ? FinancialDigits : Digits;
+            var placeUnits = financial ? FinancialPlaceUnits : PlaceUnits;
+            if (num == 0) return digits[0].ToString();
 
             var text = new StringBuilder();
             if (num < 0) text.Append(NegativeSign);
@@ -38,11 +47,12 @@ namespace Nut.TextConverters
                     group %= placeDivisor;
                     if (digit == 0) continue;
 
-                    if (digit != 1 || place == 0) text.Append(Digits[digit]);
-                    if (place > 0) text.Append(PlaceUnits[place]);
+                    if (financial || digit != 1 || place == 0 || (place == 3 && groupIndex > 0))
+                        text.Append(digits[digit]);
+                    if (place > 0) text.Append(placeUnits[place]);
                 }
 
-                text.Append(GroupUnits[groupIndex]);
+                text.Append(financial && groupIndex == 1 ? "萬" : GroupUnits[groupIndex]);
             }
 
             return text.ToString();
@@ -57,16 +67,16 @@ namespace Nut.TextConverters
             if (options.SubUnitFormat == SubUnitFormat.Fraction)
                 throw new NotSupportedException($"SubUnitFormat.Fraction is not defined for {CultureName}.");
 
-            var amount = options.SubUnitTruncated
-                ? Math.Truncate(num)
-                : Math.Round(num, 0, MidpointRounding.AwayFromZero);
-            NumberLimitControl(amount);
+            var amount = Math.Truncate(num);
+            if (!options.SubUnitTruncated && amount != num)
+                throw new ArgumentException("JPY amounts must be whole yen. Enable SubUnitTruncated to discard the fractional part.", nameof(num));
 
             var yen = (long)amount;
+            var magnitude = Math.Abs(yen);
             var text = options.MainUnitNotConvertedToText
-                ? (yen < 0 ? NegativeSign : "") + Math.Abs(yen).ToString(CultureInfo.InvariantCulture)
-                : ToText(yen);
-            return text + "円";
+                ? magnitude.ToString(CultureInfo.InvariantCulture)
+                : FormatNumber(magnitude, financial: true);
+            return (yen < 0 ? NegativeSign : "") + "金" + text + "円";
         }
     }
 }
