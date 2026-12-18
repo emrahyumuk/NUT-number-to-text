@@ -30,13 +30,14 @@ namespace Nut.Tests
             Language.Uzbek, Language.Latvian, Culture.EnglishGB, Language.Chinese, Culture.ChineseTW,
             Language.Thai,
             Language.Malay,
+            Language.Japanese,
         };
 
         private static readonly string[] Currencies =
         {
             Currency.EUR, Currency.USD, Currency.RUB, Currency.TRY, Currency.UAH,
             Currency.BGN, Currency.ETB, Currency.PLN, Currency.BYN, Currency.ARS, Currency.BRL,
-            Currency.UZS, Currency.GBP, Currency.CNY, Currency.TWD, Currency.HKD, Currency.THB, Currency.MYR,
+            Currency.UZS, Currency.GBP, Currency.CNY, Currency.TWD, Currency.HKD, Currency.THB, Currency.MYR, Currency.JPY,
         };
 
         private static readonly decimal[] Amounts =
@@ -86,6 +87,13 @@ namespace Nut.Tests
                 foreach (var n in PlainNumbers)
                     sb.Append("plain\t").Append(lang).Append('\t').Append(n).Append('\t')
                       .Append(n.ToText(lang)).Append('\n');
+
+                if (lang == Language.Japanese)
+                {
+                    foreach (var n in new[] { 10000000L, 100000000000L })
+                        sb.Append("plain\t").Append(lang).Append('\t').Append(n).Append('\t')
+                          .Append(n.ToText(lang)).Append('\n');
+                }
 
                 foreach (var currency in Currencies)
                     foreach (var amount in Amounts)

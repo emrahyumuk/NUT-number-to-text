@@ -40,7 +40,7 @@ Pass either the short code or the culture code. Matching ignores case.
 | Belarusian | `be`, `be-BY` | | Uzbek | `uz`, `uz-UZ` |
 | Bulgarian | `bg`, `bg-BG` | | Simplified Chinese | `zh`, `zh-CN`, `zh-Hans` |
 | Thai | `th`, `th-TH` | | Traditional Chinese | `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` |
-| Malay | `ms`, `ms-MY` | | | |
+| Malay | `ms`, `ms-MY` | | Japanese | `ja`, `ja-JP` |
 
 `en-GB` differs from `en-US`: `101` reads as *one hundred **and** one* rather than *one
 hundred one*.
@@ -77,9 +77,15 @@ Malay uses ringgit and sen joined by `dan`. For example,
 `seribu tujuh ratus enam puluh lima ringgit dan lima puluh sen`.
 Set `Options.SubUnitZeroNotDisplayed` to omit zero sen from whole amounts.
 
+Japanese uses ordinary kanji for integers and financial kanji for yen amounts.
+`10000000.ToText(Culture.Japanese)` returns `一千万`, and
+`123m.ToText(Currency.JPY, Culture.Japanese)` returns `金壱百弐拾参円`.
+JPY amounts with a fractional part throw `ArgumentException`. Set
+`Options.SubUnitTruncated` to discard the fraction explicitly. Zero yen is written `金零円`.
+
 ## Currencies
 
-`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `THB` `MYR`
+`EUR` `USD` `GBP` `RUB` `TRY` `UAH` `BGN` `ETB` `PLN` `BYN` `ARS` `BRL` `UZS` `CNY` `TWD` `HKD` `THB` `MYR` `JPY`
 
 Also accepted: `TL` for `TRY`, `RUR` for `RUB`.
 
@@ -91,7 +97,8 @@ raises `NotSupportedException` rather than guessing at the wording:
 | Simplified and Traditional Chinese | All except `CNY`, `TWD`, and `HKD` |
 | Thai | All except `THB` |
 | Malay | All except `MYR` |
-| Languages other than Chinese, Thai and Malay | `CNY`, `TWD`, `HKD`, `THB`, `MYR` |
+| Japanese | All except `JPY` |
+| Languages other than Chinese, Thai, Malay and Japanese | `CNY`, `TWD`, `HKD`, `THB`, `MYR`, `JPY` |
 | Uzbek | everything but `UZS`, `USD` and `RUB` |
 | Amharic | `ARS`, `BRL`, `GBP`, `UZS` |
 | Belarusian | `UZS`, `ETB` |

@@ -26,6 +26,7 @@
         public const string Chinese = "zh";
         public const string Thai = "th";
         public const string Malay = "ms";
+        public const string Japanese = "ja";
     }
 
     public static class Culture
@@ -55,6 +56,7 @@
         public const string ChineseMO = "zh-MO";
         public const string Thai = "th-TH";
         public const string Malay = "ms-MY";
+        public const string Japanese = "ja-JP";
     }
 
     public static class Currency
@@ -80,5 +82,6 @@
         public const string HKD = "hkd";
         public const string THB = "thb";
         public const string MYR = "myr";
+        public const string JPY = "jpy";
     }
 }
