@@ -12,9 +12,27 @@ version rather than a complete list.
 
 ## [Unreleased]
 
+## [4.3.0] - 2026-12-18
+
+Nothing below changes existing output. The behaviour snapshot, every language and currency
+4.2.0 had over a spread of amounts, shows no changed row.
+
 ### Added
 
-- Japanese number formatting (`ja`, `ja-JP`) and whole-yen amounts (`JPY`).
+- **Japanese**, contributed by [tonyqus](https://github.com/tonyqus) in
+  [#74](https://github.com/emrahyumuk/NUT-number-to-text/pull/74). Codes `ja` and `ja-JP`,
+  with `Language.Japanese` and `Culture.Japanese`. Plain numbers use ordinary kanji with
+  万 and 億 grouping (一億一万一), and 千 takes 一 in front of 万 and 億 (一千万, 一千億).
+
+- **JPY**, in Japanese only. Amounts use the financial numerals with 金 in front and 円 at
+  the end (金壱百弐拾参円), the characters the banks' guides for the electronic clearing
+  house list for an amount written in kanji; `1000000` reads 金壱百萬円, the example those
+  guides give. Every other language raises `NotSupportedException` for JPY, and Japanese
+  does for every other currency.
+
+- A JPY amount with a fraction throws `ArgumentException` instead of being rounded, so the
+  words cannot state a different amount than the figures. `Options.SubUnitTruncated` drops
+  the fraction for a caller who wants that.
 
 ## [4.2.0] - 2026-12-12
 
@@ -479,7 +497,8 @@ Initial release, with English, Spanish and Turkish.
 <!-- Bulgarian (2017) shipped between 2.4.2 and 3.0.0; the exact version is not
      recoverable from the available history. -->
 
-[Unreleased]: https://github.com/emrahyumuk/NUT-number-to-text/compare/v4.2.0...HEAD
+[Unreleased]: https://github.com/emrahyumuk/NUT-number-to-text/compare/v4.3.0...HEAD
+[4.3.0]: https://www.nuget.org/packages/Nut/4.3.0
 [4.2.0]: https://www.nuget.org/packages/Nut/4.2.0
 [4.1.0]: https://www.nuget.org/packages/Nut/4.1.0
 [4.0.0]: https://www.nuget.org/packages/Nut/4.0.0
