@@ -56,13 +56,13 @@ namespace Nut.Tests
             var currencies = new[] { Currency.EUR, Currency.USD, Currency.RUB, Currency.TRY,
                 Currency.UAH, Currency.ETB, Currency.PLN };
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
                 foreach (var currency in currencies)
                     foreach (var amount in new decimal[] { 1, 2, 5, 11, 21, 25 })
                         Assert.That(() => amount.ToText(currency, Language.Ukrainian),
                             Throws.Nothing, $"{currency} at {amount}");
-            });
+            }
         }
     }
 }
