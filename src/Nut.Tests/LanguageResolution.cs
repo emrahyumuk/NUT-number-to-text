@@ -110,7 +110,7 @@ namespace Nut.Tests
         [TestCase("")]
         [TestCase("zz-ZZ")]
         [TestCase(null)]
-        public void UnknownLanguageThrows(string lang)
+        public void UnknownLanguageThrows(string? lang)
         {
             Assert.That(() => 101.ToText(lang), Throws.InstanceOf<NotSupportedException>());
             Assert.That(() => 41m.ToText(Currency.USD, lang), Throws.InstanceOf<NotSupportedException>());

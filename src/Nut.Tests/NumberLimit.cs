@@ -65,7 +65,7 @@ namespace Nut.Tests
         {
             const decimal justUnder = 999999999999.995m;
 
-            Assert.Multiple(() =>
+            using (Assert.EnterMultipleScope())
             {
                 Assert.That(() => justUnder.ToText(Currency.USD, Language.English),
                     Throws.InstanceOf<ArgumentOutOfRangeException>());
@@ -82,7 +82,7 @@ namespace Nut.Tests
                     Throws.Nothing);
                 Assert.That(() => 999999999999.994m.ToText(Currency.USD, Language.English),
                     Throws.Nothing);
-            });
+            }
         }
 
         /// <summary>The message should say what the range is, not just that something failed.</summary>
